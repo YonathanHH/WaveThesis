@@ -18,7 +18,7 @@ I used AUTOUGH2 to inject water into six synthetic aquifers at the same rate. **
 
 [![Interactive aquifer viewer showing case 4 and the six pressure histories](research/explorer.png)](https://wavethesis-explorer.vercel.app)
 
-[Open the explorer](https://wavethesis-explorer.vercel.app) to rotate a reconstructed surface, inspect a cross section through the well and compare the pressure curves over time. Select **Same amplitude** to compare wave counts. The surfaces illustrate the six designs with exaggerated heights. The curves come from the published plots. [Source code and digitization method](webapp/README.md)
+[Open the explorer](https://wavethesis-explorer.vercel.app) and press **Play** to see how the estimated pressure rise changes across the surface. Switch cases at the same time, tap a point to inspect it, or open the central cross section. The well curves come from published plots. The surrounding colors illustrate a radial interpolation using selected block curves from Appendix B.2. Case 4 uses a proxy for the off-well reading because its panel appears to repeat Case 5. [Source code and digitization method](webapp/README.md)
 
 ## From a lava outcrop to a numerical experiment
 

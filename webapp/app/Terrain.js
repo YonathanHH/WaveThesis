@@ -1,11 +1,22 @@
 "use client";
 import { useEffect, useRef } from "react";
+import { radialWeight, riseAt } from "./pressure.mjs";
 import * as T from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 
 // Analytic approximation. Display units and vertical scaling are illustrative.
-export default function Terrain({ model, section, reset, mesh }) {
-  const host = useRef(null);
+export default function Terrain({
+  model,
+  section,
+  reset,
+  mesh,
+  pressure,
+  rise,
+  reference,
+}) {
+  const cameraState = useRef(null);
+  const host = useRef(null),
+    update = useRef(null);
   useEffect(() => {
     const el = host.current,
       canvas = document.createElement("canvas");
@@ -13,14 +24,21 @@ export default function Terrain({ model, section, reset, mesh }) {
     const camera = new T.OrthographicCamera(-7, 7, 5, -5, 0.1, 100);
     camera.position.set(...(section ? [0, 0.01, 16] : [7, 7.6, 12]));
     const nav = new OrbitControls(camera, canvas);
-    nav.target.y = section ? 0.35 : 0.25;
+    nav.target.y = section ? 0.35 : 0.68;
     nav.enablePan = false;
     nav.enableRotate = !section;
     nav.minZoom = 0.62;
     nav.maxZoom = 2.4;
     nav.minPolarAngle = 0.28;
     nav.maxPolarAngle = 1.48;
+    const previous = cameraState.current;
+    if (previous && previous.section === section && previous.reset === reset) {
+      camera.position.copy(previous.position);
+      camera.zoom = previous.zoom;
+      camera.updateProjectionMatrix();
+    }
     nav.update();
+    const layers = [];
     const scene = new T.Scene(),
       n = 84,
       depth = section ? 1 : n;
@@ -74,6 +92,30 @@ export default function Terrain({ model, section, reset, mesh }) {
       }),
     );
     scene.add(sheet);
+    function register(obj) {
+      const g = obj.geometry,
+        pos = g.attributes.position;
+      const weights = Float32Array.from({ length: pos.count }, (_, i) =>
+        radialWeight(pos.getX(i), section ? 0 : pos.getZ(i)),
+      );
+      if (!g.attributes.color)
+        g.setAttribute(
+          "color",
+          new T.BufferAttribute(new Float32Array(pos.count * 3).fill(1), 3),
+        );
+      const heat = new T.MeshBasicMaterial({
+        vertexColors: true,
+        side: T.DoubleSide,
+      });
+      layers.push({
+        obj,
+        weights,
+        heat,
+        base: obj.material,
+        original: g.attributes.color.array.slice(),
+      });
+    }
+    register(sheet);
     const sun = new T.DirectionalLight(0xf0ffff, 2.15);
     sun.position.set(-4, 9, 3);
     scene.add(sun, new T.AmbientLight(0xffffff, 1.32));
@@ -90,14 +132,14 @@ export default function Terrain({ model, section, reset, mesh }) {
         ),
       );
     }
-    if (mesh && !section) segments(lines, 0x092954, 0.52);
+    if (mesh && !section) segments(lines, 0x122835, 0.29);
     const floor = [],
       edges = [];
     for (let i = -10; i <= 10; i++) {
       const a = i / 2;
       floor.push(-5, -1.6, a, 5, -1.6, a, a, -1.6, -5, a, -1.6, 5);
     }
-    if (!section) segments(floor, 0x6e98bf, 0.23);
+    if (!section) segments(floor, 0x466166, 0.18);
     for (const axis of section ? [0] : [0, 1])
       for (const side of section ? [0.06] : [-4, 4]) {
         const p = (a, b = 0) =>
@@ -126,9 +168,10 @@ export default function Terrain({ model, section, reset, mesh }) {
             }),
           ),
         );
+        register(scene.children.at(-1));
       }
-    segments(edges, 0x7feaf3, 0.95);
-    const top = 2.45,
+    segments(edges, 0x233e49, 0.56);
+    const top = 2.8,
       well = h(0, 0);
     function part(geometry, y, color) {
       const obj = new T.Mesh(geometry, new T.MeshBasicMaterial({ color }));
@@ -139,14 +182,14 @@ export default function Terrain({ model, section, reset, mesh }) {
     part(
       new T.CylinderGeometry(0.036, 0.036, top - well, 16),
       (well + top) / 2,
-      0xffb064,
+      0x172628,
     );
-    part(new T.SphereGeometry(0.09), top, 0xffc480);
-    part(new T.SphereGeometry(0.13), well + 0.06, 0xffad62);
+    part(new T.SphereGeometry(0.09), top, 0x152c31);
+    part(new T.SphereGeometry(0.13), well + 0.06, 0xffffff);
     part(
       new T.TorusGeometry(0.25, 0.022, 8, 44),
       well + 0.04,
-      0xffc07e,
+      0x172628,
     ).rotation.x = Math.PI / 2;
     const label = el.parentNode.querySelector(".well");
     let renderer;
@@ -165,13 +208,96 @@ export default function Terrain({ model, section, reset, mesh }) {
       label.style.left = (q.x + 1) * 50 + "%";
       label.style.top = ((1 - q.y) * el.clientHeight) / 2 + "px";
     }
+    const probe = el.parentNode.querySelector(".probe");
+    const ray = new T.Raycaster();
+    const palette = [
+      "#253d89",
+      "#178fc0",
+      "#26b9ae",
+      "#65ce92",
+      "#ffbb36",
+      "#f35b27",
+      "#c72b22",
+    ].map((c) => new T.Color(c));
+    let sample = null,
+      last;
+    const paintLabel = () => {
+      probe.hidden = !sample || !last?.pressure;
+      if (probe.hidden) return;
+      const v = sample.point.clone().project(camera);
+      probe.style.left =
+        Math.min(
+          el.clientWidth - 62,
+          Math.max(62, ((1 + v.x) * el.clientWidth) / 2),
+        ) + "px";
+      probe.style.top = ((1 - v.y) * el.clientHeight) / 2 + "px";
+      probe.textContent =
+        "≈ " +
+        Math.round(riseAt(last.rise, last.reference, sample.weight)) +
+        " bar";
+    };
+    function inspect(e) {
+      if (e.buttons || !last?.pressure) return;
+      const r = canvas.getBoundingClientRect();
+      ray.setFromCamera(
+        new T.Vector2(
+          (2 * (e.clientX - r.left)) / r.width - 1,
+          1 - (2 * (e.clientY - r.top)) / r.height,
+        ),
+        camera,
+      );
+      const hit = ray.intersectObjects(
+        layers.map((l) => l.obj),
+        false,
+      )[0];
+      sample = hit
+        ? {
+            point: hit.point,
+            weight: radialWeight(hit.point.x, section ? 0 : hit.point.z),
+          }
+        : null;
+      paintLabel();
+    }
+    function clear() {
+      sample = null;
+      paintLabel();
+    }
+    canvas.addEventListener("pointermove", inspect);
+    canvas.addEventListener("click", inspect);
+    canvas.addEventListener("pointerleave", clear);
+    nav.addEventListener("change", clear);
+    update.current = (pressure, rise, reference) => {
+      if (last?.pressure === false && !pressure) return;
+      last = { pressure, rise, reference };
+      const color = new T.Color();
+      for (const { obj, weights, original, heat, base } of layers) {
+        obj.material = pressure ? heat : base;
+        const attr = obj.geometry.attributes.color;
+        if (!pressure) attr.array.set(original);
+        else
+          for (let i = 0; i < weights.length; i++) {
+            const v = Math.min(
+              5.999,
+              (riseAt(rise, reference, weights[i]) * 6) / 52,
+            );
+            const k = Math.floor(v);
+            color
+              .copy(palette[k])
+              .lerp(palette[k + 1], v - k)
+              .toArray(attr.array, i * 3);
+          }
+        attr.needsUpdate = true;
+      }
+      paintLabel();
+      draw();
+    };
     const resize = new ResizeObserver(() => {
       const w = el.clientWidth,
         b = el.clientHeight;
       if (!w || !b) return;
       const span = Math.max(
-        section ? 10 : 13.1,
-        ((section ? 6.7 : 9.3) * w) / b,
+        section ? 10 : 12.2,
+        ((section ? 6.7 : 7.65) * w) / b,
       );
       camera.left = -span / 2;
       camera.right = span / 2;
@@ -184,6 +310,18 @@ export default function Terrain({ model, section, reset, mesh }) {
     resize.observe(el);
     nav.addEventListener("change", draw);
     return () => {
+      cameraState.current = {
+        position: camera.position.clone(),
+        zoom: camera.zoom,
+        section,
+        reset,
+      };
+      update.current = null;
+      clear();
+      for (const l of layers) {
+        l.base.dispose();
+        l.heat.dispose();
+      }
       resize.disconnect();
       nav.dispose();
       scene.traverse((o) => {
@@ -194,6 +332,9 @@ export default function Terrain({ model, section, reset, mesh }) {
       canvas.remove();
     };
   }, [model, section, reset, mesh]);
+  useEffect(() => {
+    update.current?.(pressure, rise, reference);
+  }, [pressure, rise, reference, model, section, reset, mesh]);
   return (
     <div ref={host} className="terrain">
       <div className="fallback">
