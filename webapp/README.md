@@ -22,7 +22,7 @@ Open http://localhost:3000. For a production check, run `npm run build` and serv
 
 ## How to read the pressure map
 
-Press Play to advance the surface and chart together. Select another case at the same time or click the chart to scrub. Switch between pressure rise and elevation. Tap or hover over the reconstructed layer to inspect a value. Playback spans 0.16 seconds to 10⁷ seconds on a logarithmic clock. The pressure legend stays fixed at 0–52 bar.
+Press Play to advance the surface and chart together. Select another case at the same time or click the chart to scrub. Switch between pressure rise and elevation. Tap or hover over the reconstructed layer to inspect a value. Playback spans 0.16 seconds to 10⁷ seconds on a logarithmic clock. The pressure legend stays fixed at 0–52 bar. Toggle **Arrows toward lower pressure** to show or hide outward paths over the illustrative surface and central cross section. The dots repeat with the logarithmic playback clock. They indicate direction only and cannot be used to infer a fluid velocity or pressure-front speed.
 
 **The spatial field is illustrative.** Only the well and a few selected blocks have published curves. The original cell coordinates, connectivity and full pressure histories are unavailable. Do not interpret the colors as a simulator export, physical propagation speed or a prediction at a real location.
 

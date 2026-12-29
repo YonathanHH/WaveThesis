@@ -182,6 +182,7 @@ export default function Page() {
     [section, cut] = useState(false),
     [pressure, shade] = useState(true),
     [mesh, grid] = useState(true),
+    [arrows, showArrows] = useState(true),
     [reset, setReset] = useState(0),
     [large, expand] = useState(false);
   const [time, setTime] = useState(4.2),
@@ -285,7 +286,17 @@ export default function Page() {
             </div>
             <div className="scene">
               <Terrain
-                {...{ model, section, mesh, reset, pressure, rise, reference }}
+                {...{
+                  model,
+                  section,
+                  mesh,
+                  reset,
+                  pressure,
+                  rise,
+                  reference,
+                  arrows,
+                  time,
+                }}
               />
               <span className="well">Well · ≈ {Math.round(rise)} bar</span>
               <span hidden className="probe" />
@@ -348,10 +359,22 @@ export default function Page() {
                 ))}
               </select>
             </div>
-            <button className="note" onClick={notes}>
-              <Info />
-              Illustrative pressure map · How it’s estimated
-            </button>
+            <div className="map-notes">
+              {pressure && (
+                <label className="direction-toggle">
+                  <input
+                    type="checkbox"
+                    checked={arrows}
+                    onChange={(e) => showArrows(e.target.checked)}
+                  />
+                  Arrows toward lower pressure
+                </label>
+              )}
+              <button className="note" onClick={notes}>
+                <Info />
+                Illustrative pressure map · How it’s estimated
+              </button>
+            </div>
           </section>
           <aside className="cases">
             <h2>Case {model.id}</h2>
@@ -419,6 +442,13 @@ export default function Page() {
             <X />
           </button>
         </div>
+        <h3>What the arrows mean</h3>
+        <p>
+          Arrows point away from the well toward lower estimated pressure along
+          the reconstructed layer. The moving dots show direction only. Their
+          speed does not represent fluid velocity or the speed of a pressure
+          front. The thesis does not provide a full 3D flow field.
+        </p>
         <h3>What the colors mean</h3>
         <p>
           The map illustrates pressure rise above the starting pressure. The

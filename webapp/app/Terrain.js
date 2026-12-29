@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef } from "react";
 import { radialWeight, riseAt } from "./pressure.mjs";
+import { pressureArrows } from "./pressureArrows";
 import * as T from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 
@@ -11,6 +12,8 @@ export default function Terrain({
   reset,
   mesh,
   pressure,
+  arrows,
+  time,
   rise,
   reference,
 }) {
@@ -191,6 +194,8 @@ export default function Terrain({
       well + 0.04,
       0x172628,
     ).rotation.x = Math.PI / 2;
+    const directions = pressureArrows(h, section, model.waves);
+    scene.add(directions.group);
     const label = el.parentNode.querySelector(".well");
     let renderer;
     try {
@@ -203,6 +208,7 @@ export default function Terrain({
     }
     renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
     function draw() {
+      directions.orient(camera);
       renderer.render(scene, camera);
       const q = new T.Vector3(0, top, 0).project(camera);
       label.style.left = (q.x + 1) * 50 + "%";
@@ -266,7 +272,8 @@ export default function Terrain({
     canvas.addEventListener("click", inspect);
     canvas.addEventListener("pointerleave", clear);
     nav.addEventListener("change", clear);
-    update.current = (pressure, rise, reference) => {
+    update.current = (pressure, rise, reference, arrows, time) => {
+      directions.sync(pressure && arrows && rise > reference, time);
       if (last?.pressure === false && !pressure) return;
       last = { pressure, rise, reference };
       const color = new T.Color();
@@ -333,8 +340,8 @@ export default function Terrain({
     };
   }, [model, section, reset, mesh]);
   useEffect(() => {
-    update.current?.(pressure, rise, reference);
-  }, [pressure, rise, reference, model, section, reset, mesh]);
+    update.current?.(pressure, rise, reference, arrows, time);
+  }, [pressure, rise, reference, arrows, time, model, section, reset, mesh]);
   return (
     <div ref={host} className="terrain">
       <div className="fallback">
