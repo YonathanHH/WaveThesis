@@ -1,0 +1,173 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>WaveThesis | Research archive</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f5ef;color:#183436;font:17px/1.6 system-ui}main{margin:auto;max-width:940px;padding:4vw 5vw 80px}nav{background:#113538;padding:16px;text-align:center}nav a{color:#d0f4e9;margin:0 12px;font-size:15px}h1,h2{font:normal clamp(30px,5vw,54px)/1.09 Georgia;letter-spacing:-.025em;margin:36px 0 18px}h2,#code h1{font-size:34px;border-top:1px solid #9bb8af;padding-top:30px}h1+p,em{color:#496767;font-size:15px}a{color:#006963;text-underline-offset:3px}img{display:block;max-width:100%;margin:auto;max-height:570px}table{border-collapse:collapse;background:white;display:block;overflow:auto;font-size:15px}th,td{padding:9px 13px;border-bottom:1px solid #d5dfdc}th{background:#d9ece6;text-align:left}li{margin-bottom:12px}section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:14px}section a{padding:14px;background:white;font-size:14px;text-decoration:none;color:#294646}section img{width:100%;height:155px;object-fit:contain}section strong{display:block;color:#007166;margin:10px 0 4px}section a:hover{outline:2px solid #007166}p:has(img){background:white;padding:14px}
+</style><nav><a href="#study">Study</a><a href="#gallery">73 figures</a><a href="#code">Appendix code</a></nav><main id="study"><h1>How does a wavy lava contact change injection pressure?</h1>
+<p>Yonathan Hary Hutagalung · Reykjavík University · MSc in Sustainable Energy Science · June 2024</p>
+<p>In six synthetic aquifers, the models with taller or more closely spaced waves generally needed less pressure to accept the same injection rate by the end of the test. <strong>The grid also changed the amount of permeable rock.</strong> These simulations cannot tell us how much of the pressure difference came from shape alone.</p>
+<p><img src="figures/2.2.10.png" alt="Cross sections and 3D views of the six permeable layers" /></p>
+<p><em>Figure 2.2.10 · p. 44. Each panel pairs a cross section through the injection point with a 3D view of the permeable layer.</em></p>
+<h2>Six tests at the same injection rate</h2>
+<p>Water entered the central block at 0.5 kg/s for 10⁷ seconds, about 116 days. Each row links the geometry to its pressure history and the block locations used to trace flow.</p>
+<table>
+<thead>
+<tr>
+  <th>Case</th>
+  <th style="text-align:right">Waves</th>
+  <th style="text-align:right">Amplitude¹</th>
+  <th style="text-align:right">Blocks</th>
+  <th style="text-align:right">Rise²</th>
+  <th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>1</td>
+  <td style="text-align:right">1</td>
+  <td style="text-align:right">0.5 m</td>
+  <td style="text-align:right">180</td>
+  <td style="text-align:right">≈51 bar</td>
+  <td><a href="figures/B.1.1.png">Shape</a> · <a href="figures/3.4.1.png">Well</a> · <a href="figures/B.2.1.png">Blocks</a></td>
+</tr>
+<tr>
+  <td>2</td>
+  <td style="text-align:right">1</td>
+  <td style="text-align:right">1 m</td>
+  <td style="text-align:right">215</td>
+  <td style="text-align:right">≈49 bar</td>
+  <td><a href="figures/B.1.2.png">Shape</a> · <a href="figures/3.4.2.png">Well</a> · <a href="figures/B.2.2.png">Blocks</a></td>
+</tr>
+<tr>
+  <td>3</td>
+  <td style="text-align:right">2</td>
+  <td style="text-align:right">0.5 m</td>
+  <td style="text-align:right">303</td>
+  <td style="text-align:right">≈50 bar</td>
+  <td><a href="figures/B.1.3.png">Shape</a> · <a href="figures/3.4.3.png">Well</a> · <a href="figures/B.2.3.png">Blocks</a></td>
+</tr>
+<tr>
+  <td>4</td>
+  <td style="text-align:right">2</td>
+  <td style="text-align:right">1 m</td>
+  <td style="text-align:right">471</td>
+  <td style="text-align:right">≈48 bar</td>
+  <td><a href="figures/B.1.4.png">Shape</a> · <a href="figures/3.4.4.png">Well</a> · <a href="figures/B.2.4.png">Blocks</a></td>
+</tr>
+<tr>
+  <td>5</td>
+  <td style="text-align:right">3</td>
+  <td style="text-align:right">0.5 m</td>
+  <td style="text-align:right">396</td>
+  <td style="text-align:right">≈43 bar</td>
+  <td><a href="figures/B.1.5.png">Shape</a> · <a href="figures/3.4.5.png">Well</a> · <a href="figures/B.2.5.png">Blocks</a></td>
+</tr>
+<tr>
+  <td>6</td>
+  <td style="text-align:right">3</td>
+  <td style="text-align:right">1 m</td>
+  <td style="text-align:right">649</td>
+  <td style="text-align:right">≈40 bar</td>
+  <td><a href="figures/B.1.6.png">Shape</a> · <a href="figures/3.4.6.png">Well</a> · <a href="figures/B.2.6.png">Blocks</a></td>
+</tr>
+</tbody>
+</table>
+<p>¹ Wave count and amplitude come from Table 2 (p. 43), block counts from Table 5 (p. 64).</p>
+<p>² Approximate end-of-test rise in bar, read to the nearest bar from Figures 4.4.4–5. The vertical axes say pressure, but the curves start near zero. Appendix B.2 starts near 35 bar. The rise interpretation and rounded values are estimates. Exact time series require the simulator output.</p>
+<p><a href="tables/cases.csv">Case definitions</a> · <a href="tables/estimates.csv">Plot estimates</a> · <a href="tables/parameters.csv">Model parameters</a></p>
+<h2>What changed during injection?</h2>
+<p><strong>More waves lowered the late pressure response.</strong> At 1 m amplitude, the one-wave case ended near 49 bar of pressure increase and the three-wave case near 40 bar. The one- and two-wave curves cross early, so their final ordering does not hold throughout injection.</p>
+<p><img src="figures/4.4.5.png" alt="Comparison of one, two and three waves at 1 m" /></p>
+<p><em>Figure 4.4.5 · p. 64. Compare with <a href="figures/4.4.4.png">0.5 m amplitude</a>. Time is logarithmic.</em></p>
+<p><strong>Taller waves also lowered the late response.</strong> Compare 0.5 m with 1 m while holding wave count fixed in <a href="figures/4.4.1.png">one wave</a>, <a href="figures/4.4.2.png">two waves</a> and <a href="figures/4.4.3.png">three waves</a> (pp. 62–63).</p>
+<p><strong>Permeable volume matters.</strong> Cases 5 and 6 have three waves each, but increasing amplitude also increased the block count from 396 to 649. The <a href="figures/4.4.6.png">flat controls</a> show lower pressures with more blocks. The <a href="figures/4.4.7.png">paired comparisons</a> match flat and wavy models by block count (pp. 64–66). A stronger follow-up would keep physical permeable volume fixed across geometries and test grid resolution.</p>
+<p><strong>Flow followed the contact.</strong> In cases 3–6 the pressure patterns followed adjacent waves. Cases 5 and 6 showed upward flow near the well. Changing the injection position in those two tests produced little visible difference in the pressure curves (pp. 66–70).</p>
+<p><img src="figures/4.4.18.png" alt="Original and modified injection positions in cases 5 and 6" /></p>
+<p><em>Figure 4.4.18 · p. 70. <a href="figures/4.4.19.png">Compare the resulting curves</a>.</em></p>
+<h2>From outcrop to simulation</h2>
+<ol>
+<li><strong>Observe the contacts.</strong> Fieldwork in northern Reykjanes included Hafnarfjörður, Hvassahraun and Helguvík. A <a href="figures/2.1.4.png">Helguvík outcrop</a> showed a wavy surface with breccia above it and an estimated amplitude of 2–10 m. Winter weather prevented drone surveying. The six smaller, regular geometries were built in TIM as synthetic experiments (abstract and pp. 36–38).</li>
+<li><strong>Build a benchmark.</strong> Match the injection block of a single-layer rectangular grid with a radial PyTOUGH model extending about 20 km. Use a 0.25 m layer, closed upper and lower boundaries and logarithmic radial spacing. Compare the radial response with the constant-rate Theis solution and inspect the pressure derivative (pp. 39–40, 46–52).</li>
+<li><strong>Refine near the well.</strong> Start with a 20 × 20 km rectangular domain and 2 km cells. Eleven refinements bring the central 36 × 36 m area to roughly 2.4 m cells. For 3D, retain the horizontal grid and taper vertical spacing from 20 m to 0.25 m toward the contact (pp. 40–42).</li>
+<li><strong>Vary the contact.</strong> Compare a flat 3D layer with the six wavy cases in AUTOUGH2. Use 10 °C isothermal water, 25% reservoir porosity and 5 × 10⁻¹³ m² permeability. The enclosing rock has 0.01% porosity and 10⁻¹⁶ m² permeability (pp. 42–44).</li>
+<li><strong>Test fracture effects.</strong> Compare single-porosity models with multiple interacting continua (MINC), using two fracture sets and two matrix regions. Examine exchange between fractures and matrix through pressure derivatives and mass flow between neighboring blocks (pp. 45, 57–61).</li>
+</ol>
+<h2>What the benchmarks showed</h2>
+<ul>
+<li><strong>Radial against Theis.</strong> The thesis attributes early departures to wellbore storage. The MINC case shows a small hump in the first 100 seconds, associated with fracture–matrix exchange. See <a href="figures/3.1.3.png">analytical comparison</a> and <a href="figures/4.1.6.png">derivatives</a>.</li>
+<li><strong>Radial against 2D.</strong> The <a href="figures/4.2.1.png">pressure traces</a> are similar. The thesis suggests that flow in multiple directions accounts for the small difference (p. 59).</li>
+<li><strong>2D against flat 3D.</strong> The <a href="figures/4.3.1.png">responses</a> diverge after about 10 seconds. The 3D model allows some flow into the low-permeability rock above and below the contact. The 2D boundaries are closed (p. 61).</li>
+</ul>
+<h2>Source material</h2>
+<p>Extracted from <em>Investigation of Permeable Aquifers at the Contact Zones of Basaltic Lava Flow</em>. The page numbers refer to the full thesis. The excerpts preserve the original typesetting, formulas and printed code.</p>
+<p><a href="source/methods.pdf">Methods, pp. 36–49</a> · <a href="source/results.pdf">Results through conclusions, pp. 50–71</a> · <a href="source/appendix-a.pdf">Appendix A, pp. 72–84</a> · <a href="source/appendix-b.pdf">Appendix B, pp. 85–91</a></p>
+<p><a href="figures.csv">Figure index</a> · <a href="#code">Code and transcription notes</a></p>
+<p>The 73 images retain their embedded dimensions. Where the PDF stored transparency separately, the image and mask were combined on white. Appendix B identifiers append the case number to the section number. Check original credits before reusing maps or reference diagrams.</p>
+<h2 id="gallery">Figure archive</h2>Open any image at its original resolution.<h3>Fieldwork</h3><section><a href="figures/2.1.1.png"><img loading="lazy" src="figures/2.1.1.png" alt="Map of the fieldwork conducted in Reykjanes peninsula"><strong>2.1.1 · p. 36</strong>Map of the fieldwork conducted in Reykjanes peninsula</a><a href="figures/2.1.2.jpeg"><img loading="lazy" src="figures/2.1.2.jpeg" alt="Basaltic outcrop found in Hafnarfjordur"><strong>2.1.2 · p. 37</strong>Basaltic outcrop found in Hafnarfjordur</a><a href="figures/2.1.3.jpeg"><img loading="lazy" src="figures/2.1.3.jpeg" alt="the sketch of outcrop found in Hafnarfjordur"><strong>2.1.3 · p. 37</strong>the sketch of outcrop found in Hafnarfjordur</a><a href="figures/2.1.4.png"><img loading="lazy" src="figures/2.1.4.png" alt="Outcrop found in Helguvik."><strong>2.1.4 · p. 38</strong>Outcrop found in Helguvik.</a><a href="figures/2.1.5.jpeg"><img loading="lazy" src="figures/2.1.5.jpeg" alt="Sketch of the outcrop found in Helguvik."><strong>2.1.5 · p. 38</strong>Sketch of the outcrop found in Helguvik.</a></section><h3>Model construction</h3><section><a href="figures/2.2.1.png"><img loading="lazy" src="figures/2.2.1.png" alt="Numerical model schematic."><strong>2.2.1 · p. 39</strong>Numerical model schematic.</a><a href="figures/2.2.2.png"><img loading="lazy" src="figures/2.2.2.png" alt="Radial model grid."><strong>2.2.2 · p. 40</strong>Radial model grid.</a><a href="figures/2.2.3.png"><img loading="lazy" src="figures/2.2.3.png" alt="Rectangular model grid."><strong>2.2.3 · p. 40</strong>Rectangular model grid.</a><a href="figures/2.2.4.png"><img loading="lazy" src="figures/2.2.4.png" alt="Boundary Condition of rectangular model."><strong>2.2.4 · p. 41</strong>Boundary Condition of rectangular model.</a><a href="figures/2.2.5.png"><img loading="lazy" src="figures/2.2.5.png" alt="Cross section of 3D rectangular model"><strong>2.2.5 · p. 41</strong>Cross section of 3D rectangular model</a><a href="figures/2.2.6.png"><img loading="lazy" src="figures/2.2.6.png" alt="boundary condition cross section of rectangular model"><strong>2.2.6 · p. 42</strong>boundary condition cross section of rectangular model</a><a href="figures/2.2.7.png"><img loading="lazy" src="figures/2.2.7.png" alt="Radial model setup."><strong>2.2.7 · p. 43</strong>Radial model setup.</a><a href="figures/2.2.8.png"><img loading="lazy" src="figures/2.2.8.png" alt="2D rectangular model setup."><strong>2.2.8 · p. 43</strong>2D rectangular model setup.</a><a href="figures/2.2.9.png"><img loading="lazy" src="figures/2.2.9.png" alt="3D rectangular model setup."><strong>2.2.9 · p. 43</strong>3D rectangular model setup.</a><a href="figures/2.2.10.png"><img loading="lazy" src="figures/2.2.10.png" alt="3D Rectangular Model with Wave Cases."><strong>2.2.10 · p. 44</strong>3D Rectangular Model with Wave Cases.</a><a href="figures/2.2.11.png"><img loading="lazy" src="figures/2.2.11.png" alt="Comparison of single porosity and MINC model on PTA."><strong>2.2.11 · p. 45</strong>Comparison of single porosity and MINC model on PTA.</a></section><h3>Pressure histories</h3><section><a href="figures/3.1.1.png"><img loading="lazy" src="figures/3.1.1.png" alt="Pressure profile at injection block of radial model."><strong>3.1.1 · p. 50</strong>Pressure profile at injection block of radial model.</a><a href="figures/3.1.2.png"><img loading="lazy" src="figures/3.1.2.png" alt="Pressure transient analysis graph of the radial model."><strong>3.1.2 · p. 51</strong>Pressure transient analysis graph of the radial model.</a><a href="figures/3.1.3.png"><img loading="lazy" src="figures/3.1.3.png" alt="Comparison between radial numerical and analytical model."><strong>3.1.3 · p. 51</strong>Comparison between radial numerical and analytical model.</a><a href="figures/3.1.4.png"><img loading="lazy" src="figures/3.1.4.png" alt="Pressure profile of Radial MINC model at Injection block."><strong>3.1.4 · p. 51</strong>Pressure profile of Radial MINC model at Injection block.</a><a href="figures/3.1.5.png"><img loading="lazy" src="figures/3.1.5.png" alt="Pressure transient framework of Radial MINC Model."><strong>3.1.5 · p. 52</strong>Pressure transient framework of Radial MINC Model.</a><a href="figures/3.1.6.png"><img loading="lazy" src="figures/3.1.6.png" alt="Comparison of Analytical and Numerical model for Radial MINC Model."><strong>3.1.6 · p. 52</strong>Comparison of Analytical and Numerical model for Radial MINC Model.</a><a href="figures/3.2.1.png"><img loading="lazy" src="figures/3.2.1.png" alt="Pressure profile of 2D Rectangular model at Injection block."><strong>3.2.1 · p. 53</strong>Pressure profile of 2D Rectangular model at Injection block.</a><a href="figures/3.3.1.png"><img loading="lazy" src="figures/3.3.1.png" alt="Pressure profile of 3D rectangular model at Injection block."><strong>3.3.1 · p. 53</strong>Pressure profile of 3D rectangular model at Injection block.</a><a href="figures/3.4.1.png"><img loading="lazy" src="figures/3.4.1.png" alt="Pressure profile of wavy case 1 at injection block"><strong>3.4.1 · p. 54</strong>Pressure profile of wavy case 1 at injection block</a><a href="figures/3.4.2.png"><img loading="lazy" src="figures/3.4.2.png" alt="Pressure profile of wavy case 2 at injection block"><strong>3.4.2 · p. 54</strong>Pressure profile of wavy case 2 at injection block</a><a href="figures/3.4.3.png"><img loading="lazy" src="figures/3.4.3.png" alt="Pressure profile of wavy case 3 at injection block."><strong>3.4.3 · p. 55</strong>Pressure profile of wavy case 3 at injection block.</a><a href="figures/3.4.4.png"><img loading="lazy" src="figures/3.4.4.png" alt="Pressure profile of wavy case 4 at injection block."><strong>3.4.4 · p. 55</strong>Pressure profile of wavy case 4 at injection block.</a><a href="figures/3.4.5.png"><img loading="lazy" src="figures/3.4.5.png" alt="Pressure profile of wavy case 5 at injection block."><strong>3.4.5 · p. 56</strong>Pressure profile of wavy case 5 at injection block.</a><a href="figures/3.4.6.png"><img loading="lazy" src="figures/3.4.6.png" alt="Pressure profile of wavy case 6 at injection block."><strong>3.4.6 · p. 56</strong>Pressure profile of wavy case 6 at injection block.</a></section><h3>Radial tests</h3><section><a href="figures/4.1.1.png"><img loading="lazy" src="figures/4.1.1.png" alt="Mass flow at injection well and neighboring block for non-MINC (a) and"><strong>4.1.1 · p. 57</strong>Mass flow at injection well and neighboring block for non-MINC (a) and</a><a href="figures/4.1.2.png"><img loading="lazy" src="figures/4.1.2.png" alt="Early wellbore effect at non-MINC (a) and MINC (b) model"><strong>4.1.2 · p. 57</strong>Early wellbore effect at non-MINC (a) and MINC (b) model</a><a href="figures/4.1.3.png"><img loading="lazy" src="figures/4.1.3.png" alt="Pressure profile of radial and radial MINC."><strong>4.1.3 · p. 58</strong>Pressure profile of radial and radial MINC.</a><a href="figures/4.1.4.png"><img loading="lazy" src="figures/4.1.4.png" alt="Mass flow at connection between injection well and neighboring block in"><strong>4.1.4 · p. 58</strong>Mass flow at connection between injection well and neighboring block in</a><a href="figures/4.1.5.png"><img loading="lazy" src="figures/4.1.5.png" alt="Mass flow of the Injection block for MINC Model"><strong>4.1.5 · p. 58</strong>Mass flow of the Injection block for MINC Model</a><a href="figures/4.1.6.png"><img loading="lazy" src="figures/4.1.6.png" alt="Pressure transient analysis for non-MINC (a) and MINC (b) Model"><strong>4.1.6 · p. 59</strong>Pressure transient analysis for non-MINC (a) and MINC (b) Model</a></section><h3>Rectangular grid</h3><section><a href="figures/4.2.1.png"><img loading="lazy" src="figures/4.2.1.png" alt="Pressure profile of 2D rectangular and radial model at injection block"><strong>4.2.1 · p. 59</strong>Pressure profile of 2D rectangular and radial model at injection block</a><a href="figures/4.2.2.png"><img loading="lazy" src="figures/4.2.2.png" alt="The mass flow direction of rectangular 2D model."><strong>4.2.2 · p. 59</strong>The mass flow direction of rectangular 2D model.</a><a href="figures/4.2.3.png"><img loading="lazy" src="figures/4.2.3.png" alt="Mass flow comparison between the Non MINC and MINC model."><strong>4.2.3 · p. 60</strong>Mass flow comparison between the Non MINC and MINC model.</a></section><h3>Flat 3D model</h3><section><a href="figures/4.3.1.png"><img loading="lazy" src="figures/4.3.1.png" alt="The pressure profile at injection block of 2D and 3D Rectangular model."><strong>4.3.1 · p. 61</strong>The pressure profile at injection block of 2D and 3D Rectangular model.</a><a href="figures/4.3.2.png"><img loading="lazy" src="figures/4.3.2.png" alt="Mass flow direction of the 3D rectangular model."><strong>4.3.2 · p. 61</strong>Mass flow direction of the 3D rectangular model.</a><a href="figures/4.3.3.png"><img loading="lazy" src="figures/4.3.3.png" alt="The mass flow at injection block of 3D rectangular model."><strong>4.3.3 · p. 61</strong>The mass flow at injection block of 3D rectangular model.</a></section><h3>Wave comparisons</h3><section><a href="figures/4.4.1.png"><img loading="lazy" src="figures/4.4.1.png" alt="Pressure profile at injection block for 1 wave."><strong>4.4.1 · p. 62</strong>Pressure profile at injection block for 1 wave.</a><a href="figures/4.4.2.png"><img loading="lazy" src="figures/4.4.2.png" alt="Pressure profile at Injection block for 2 waves."><strong>4.4.2 · p. 62</strong>Pressure profile at Injection block for 2 waves.</a><a href="figures/4.4.3.png"><img loading="lazy" src="figures/4.4.3.png" alt="Pressure profile at injection block for 3 waves."><strong>4.4.3 · p. 63</strong>Pressure profile at injection block for 3 waves.</a><a href="figures/4.4.4.png"><img loading="lazy" src="figures/4.4.4.png" alt="Pressure profile at injection block of model with 0.5m amplitude."><strong>4.4.4 · p. 63</strong>Pressure profile at injection block of model with 0.5m amplitude.</a><a href="figures/4.4.5.png"><img loading="lazy" src="figures/4.4.5.png" alt="Pressure profile at injection block of model with 1m amplitude."><strong>4.4.5 · p. 64</strong>Pressure profile at injection block of model with 1m amplitude.</a><a href="figures/4.4.6.png"><img loading="lazy" src="figures/4.4.6.png" alt="Pressure profile at injection block for flat rectangular model with"><strong>4.4.6 · p. 65</strong>Pressure profile at injection block for flat rectangular model with</a><a href="figures/4.4.7.png"><img loading="lazy" src="figures/4.4.7.png" alt="The pressure profile of wavy model compared with the flat model with"><strong>4.4.7 · p. 65</strong>The pressure profile of wavy model compared with the flat model with</a><a href="figures/4.4.8.png"><img loading="lazy" src="figures/4.4.8.png" alt="Mass flow direction of Case 1 at Injection block cross section"><strong>4.4.8 · p. 66</strong>Mass flow direction of Case 1 at Injection block cross section</a><a href="figures/4.4.9.png"><img loading="lazy" src="figures/4.4.9.png" alt="Mass flow direction of Case 2 at Injection block cross section"><strong>4.4.9 · p. 67</strong>Mass flow direction of Case 2 at Injection block cross section</a><a href="figures/4.4.10.png"><img loading="lazy" src="figures/4.4.10.png" alt="Mass flow direction of Case 3 at Injection block cross section."><strong>4.4.10 · p. 67</strong>Mass flow direction of Case 3 at Injection block cross section.</a><a href="figures/4.4.11.png"><img loading="lazy" src="figures/4.4.11.png" alt="Pressure cross section of the wave structure of Case 3."><strong>4.4.11 · p. 67</strong>Pressure cross section of the wave structure of Case 3.</a><a href="figures/4.4.12.png"><img loading="lazy" src="figures/4.4.12.png" alt="Mass flow direction of Case 4 at Injection block cross section."><strong>4.4.12 · p. 68</strong>Mass flow direction of Case 4 at Injection block cross section.</a><a href="figures/4.4.13.png"><img loading="lazy" src="figures/4.4.13.png" alt="Pressure cross section of the wave structure of Case 4."><strong>4.4.13 · p. 68</strong>Pressure cross section of the wave structure of Case 4.</a><a href="figures/4.4.14.png"><img loading="lazy" src="figures/4.4.14.png" alt="Mass flow direction of Case 5 at Injection block cross section."><strong>4.4.14 · p. 68</strong>Mass flow direction of Case 5 at Injection block cross section.</a><a href="figures/4.4.15.png"><img loading="lazy" src="figures/4.4.15.png" alt="Pressure cross section of the wave structure of Case 5."><strong>4.4.15 · p. 69</strong>Pressure cross section of the wave structure of Case 5.</a><a href="figures/4.4.16.png"><img loading="lazy" src="figures/4.4.16.png" alt="Mass flow direction of Case 6 at Injection block cross section."><strong>4.4.16 · p. 69</strong>Mass flow direction of Case 6 at Injection block cross section.</a><a href="figures/4.4.17.png"><img loading="lazy" src="figures/4.4.17.png" alt="Pressure cross section of the wave structure of Case 6"><strong>4.4.17 · p. 70</strong>Pressure cross section of the wave structure of Case 6</a><a href="figures/4.4.18.png"><img loading="lazy" src="figures/4.4.18.png" alt="Modified Case 5 and 6 cross section with mass flow arrow."><strong>4.4.18 · p. 70</strong>Modified Case 5 and 6 cross section with mass flow arrow.</a><a href="figures/4.4.19.png"><img loading="lazy" src="figures/4.4.19.png" alt="Comparision between the initial and modified Case 5 and 6"><strong>4.4.19 · p. 70</strong>Comparision between the initial and modified Case 5 and 6</a></section><h3>Case geometries</h3><section><a href="figures/B.1.1.png"><img loading="lazy" src="figures/B.1.1.png" alt="Aquifer geometry, case 1"><strong>B.1.1 · p. 85</strong>Aquifer geometry, case 1</a><a href="figures/B.1.2.png"><img loading="lazy" src="figures/B.1.2.png" alt="Aquifer geometry, case 2"><strong>B.1.2 · p. 85</strong>Aquifer geometry, case 2</a><a href="figures/B.1.3.png"><img loading="lazy" src="figures/B.1.3.png" alt="Aquifer geometry, case 3"><strong>B.1.3 · p. 86</strong>Aquifer geometry, case 3</a><a href="figures/B.1.4.png"><img loading="lazy" src="figures/B.1.4.png" alt="Aquifer geometry, case 4"><strong>B.1.4 · p. 86</strong>Aquifer geometry, case 4</a><a href="figures/B.1.5.png"><img loading="lazy" src="figures/B.1.5.png" alt="Aquifer geometry, case 5"><strong>B.1.5 · p. 87</strong>Aquifer geometry, case 5</a><a href="figures/B.1.6.png"><img loading="lazy" src="figures/B.1.6.png" alt="Aquifer geometry, case 6"><strong>B.1.6 · p. 87</strong>Aquifer geometry, case 6</a></section><h3>Selected blocks</h3><section><a href="figures/B.2.1.png"><img loading="lazy" src="figures/B.2.1.png" alt="Selected block pressures, case 1"><strong>B.2.1 · p. 88</strong>Selected block pressures, case 1</a><a href="figures/B.2.2.png"><img loading="lazy" src="figures/B.2.2.png" alt="Selected block pressures, case 2"><strong>B.2.2 · p. 89</strong>Selected block pressures, case 2</a><a href="figures/B.2.3.png"><img loading="lazy" src="figures/B.2.3.png" alt="Selected block pressures, case 3"><strong>B.2.3 · p. 89</strong>Selected block pressures, case 3</a><a href="figures/B.2.4.png"><img loading="lazy" src="figures/B.2.4.png" alt="Selected block pressures, case 4"><strong>B.2.4 · p. 90</strong>Selected block pressures, case 4</a><a href="figures/B.2.5.png"><img loading="lazy" src="figures/B.2.5.png" alt="Selected block pressures, case 5"><strong>B.2.5 · p. 90</strong>Selected block pressures, case 5</a><a href="figures/B.2.6.png"><img loading="lazy" src="figures/B.2.6.png" alt="Selected block pressures, case 6"><strong>B.2.6 · p. 91</strong>Selected block pressures, case 6</a></section><div id="code"><h1>Appendix A · Code recovery notes</h1>
+<p>These scripts preserve the thesis calculations and line numbering as closely as possible. Compare against the <a href="source/appendix-a.pdf">printed listings</a>. All eight files passed Python syntax checks. They are research transcriptions and have not been validated against AUTOUGH2. Run only in a separate working folder because the scripts use fixed output names.</p>
+<table>
+<thead>
+<tr>
+  <th>Section</th>
+  <th>File</th>
+  <th>Inputs and purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>A.1 · 72</td>
+  <td><a href="code/modeling/mincmaker.py">mincmaker.py</a></td>
+  <td>Convert file.dat to a MINC model. Check block selection and the atmosphere threshold.</td>
+</tr>
+<tr>
+  <td>A.2 · 73</td>
+  <td><a href="code/modeling/refine.py">refine.py</a></td>
+  <td>Refine non_refinedgrid.dat inside polygon.dat (comma-separated x,y pairs).</td>
+</tr>
+<tr>
+  <td>A.3 · 74</td>
+  <td><a href="code/modeling/optimize.py">optimize.py</a></td>
+  <td>Optimize nodes of non_optimizedgrid.dat inside polygon.dat.</td>
+</tr>
+<tr>
+  <td>A.4 · 75–77</td>
+  <td><a href="code/modeling/radial_maker.py">radial_maker.py</a></td>
+  <td>Build radial.dat. The printed <a href="code/modeling/PARAM.txt">PARAM example</a> requires manual fixed-width verification against p. 77.</td>
+</tr>
+<tr>
+  <td>A.5 · 78</td>
+  <td><a href="code/processing/lst_csv.py">lst_csv.py</a></td>
+  <td>Specify a block in file.listing. Export time in seconds and pressure in bar to file.csv.</td>
+</tr>
+<tr>
+  <td>A.6 · 78</td>
+  <td><a href="code/processing/semilogplot.py">semilogplot.py</a></td>
+  <td>Plot a headerless file1.csv with those two columns. Replace the legend placeholder.</td>
+</tr>
+<tr>
+  <td>A.7 · 79–82</td>
+  <td><a href="code/validation/pressure_transient.py">pressure_transient.py</a></td>
+  <td>Read file1.csv and headerless flow_datafile.csv (seconds, kg/s). Compute pressure changes and derivatives. The thesis credits McLean (2020).</td>
+</tr>
+<tr>
+  <td>A.8 · 83–84</td>
+  <td><a href="code/validation/analytical_mts.py">analytical_mts.py</a></td>
+  <td>Compare Flowrate.csv (time,flowrate) with headerless 04Radial.csv. The thesis shows only part of the flow schedule.</td>
+</tr>
+</tbody>
+</table>
+<p>The scripts reference PyTOUGH, NumPy, SciPy, pandas and Matplotlib. The sample schedule is in data/Flowrate.csv at the repository root. The other model decks, polygons, listings and numerical pressure histories must be recovered or regenerated before end-to-end testing.</p>
+<h2>Transcription decisions</h2>
+<ul>
+<li>Removed printed line numbers, normalized smart quotes, restored indentation and rejoined wrapped lines. A.2 and A.3 have descriptive filenames assigned here.</li>
+<li>A.1 lines 22–23 restore the split identifier minc_rockname using its declaration.</li>
+<li>A.4 adds an explicit NumPy import, restores num= on line 26, removes stray slashes on lines 91 and 116 and fixes indentation and the missing closing parenthesis on lines 119–121.</li>
+<li>A.7 adds an explicit sys import. A.8 joins the split numeric literal 1.e-6. The plot on line 36 labels time in bar despite the seconds in the input.</li>
+<li>The listing converter is A.5 despite the A.3 cross-references on pp. 79 and 83.</li>
+</ul>
+<h2>Resolve before reproducing results</h2>
+<ol>
+<li>Table 1 gives 34.798 bar. Table 4 gives 3.798 × 10⁶ Pa (37.98 bar). A.8 uses 3.47 × 10⁶ Pa (34.7 bar). Table 1 also labels a volume in m². Check the original decks.</li>
+<li>A.4 references undefined initial_reservoir_pressure and initial_reservoir_temperature. Line 103 assigns a local variable instead of changing the block volume. Line 112 sets permeability to 10.e-15, different from the 5e-13 estimate. Review these choices and the skin calculation before running.</li>
+<li>A.7 lines 150–151 take empty slices. This bypasses the rate-history loop. Simply feeding both identical rates from p. 79 would create a zero denominator in the superposition calculation. Confirm the intended single-step treatment.</li>
+<li>A.8 uses negative flow and expi(z) with positive z. Equation 17 uses E1(z), equivalent to −Ei(−z) for positive z, and Table 3 defines injection as positive. Check both conventions together before using this as a benchmark.</li>
+</ol>
+</div></main></html>

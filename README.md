@@ -1,168 +1,77 @@
-# WaveThesis - Modeling Permeable Aquifers at Basaltic Lava Flow Contact Zones
+# WaveThesis · How does the shape of a basalt aquifer affect injection pressure?
 
-[![Python](https://img.shields.io/badge/Python-3.7+-blue.svg)](https://www.python.org/downloads/)
-[![AUTOUGH2](https://img.shields.io/badge/AUTOUGH2-2.2W-green.svg)](https://github.com/acroucher/PyTOUGH)
+**Yonathan Hary Hutagalung** · MSc in Sustainable Energy Science · Reykjavík University · June 2024
 
-## 📋 Overview
+[**Launch the 3D explorer**](https://wavethesis-explorer.vercel.app) · [Read the thesis](thesis/MSC-YONATHAN-2024_06_May.pdf) · [Explore the six cases](research/README.md) · [Browse the figures](research/figures/) · [Run the comparison](#recreate-the-chart)
 
-This repository contains the complete numerical modeling workflow and Python scripts developed for my Master's thesis: **"Investigation of Modeling Permeable Aquifers at the Contact Zones of Basaltic Lava Flows"** (M.Sc. in Sustainable Energy Science, Reykjavík University, June 2024).
+Water can move through permeable rock where one basalt flow meets another. Those contacts undulate. If a geothermal model treats them as flat, how much of the pressure response might it miss?
 
-The research investigates how the **undulating geometry** of permeable zones between basaltic lava flows affects **pressure response during fluid injection scenarios**, using the geothermal reservoir simulator **AUTOUGH2**.
+I used AUTOUGH2 to inject water into six synthetic aquifers at the same rate. **At 1 m amplitude, the pressure rise at the well reached about 49 bar with one wave and 40 bar with three.** Taller waves also gave a lower final pressure rise at each wave count.
 
-### 🎯 Key Research Question
-*How does the geometry of permeable contact zones between basalt flows impact injection pressure and fluid flow behavior in geothermal reservoirs?*
+![Estimated pressure increases for one, two and three waves are 51, 50 and 43 bar at 0.5 m amplitude and 49, 48 and 40 bar at 1 m.](analysis/pressure-rise.png)
 
----
+**How to read the chart.** Each point is a visual estimate from [Figure 4.4.4](research/figures/4.4.4.png) or [Figure 4.4.5](research/figures/4.4.5.png), rounded to the nearest bar. The curves start near zero, so I interpret them as pressure increases. The [absolute pressure plots](research/figures/B.2.1.png) start near 35 bar.
 
-## 🔬 Research Highlights
+**Why volume matters.** Representing the folds on a coarse grid changed the amount of permeable rock. For example, the two three-wave models contained 396 and 649 permeable blocks. Even the [flat models](research/figures/4.4.6.png) showed lower pressure with more blocks. The [matched block comparisons](research/figures/4.4.7.png) help investigate that effect, but the pressure differences above cannot be attributed to geometry alone.
 
-### Core Findings
-- **Amplitude Effect**: Larger amplitude undulations (1m vs 0.5m) result in **lower injection pressures**
-- **Wave Frequency**: Increased number of waves (wavelength variation) correlates with **reduced pressure response**
-- **Volume Impact**: Higher permeable rock volume leads to lower injection pressure, though **geometry remains the primary control**
-- **Flow Direction**: Aquifer geometry directly influences **mass flow patterns** and fluid distribution
+## Explore the aquifers in 3D
 
-### Technical Achievements
-- Developed complete **Python-based workflow** for geothermal reservoir model generation
-- Created **radial, 2D, and 3D rectangular models** with progressive complexity validation
-- Implemented **MINC (Multiple Interacting Continua)** fractured rock modeling
-- Generated **6 synthetic aquifer geometry cases** with varying amplitudes and wavelengths
-- Validated numerical results against **Theis analytical solution** and pressure transient analysis
+[![Interactive aquifer viewer showing case 4 and the six pressure histories](research/explorer.png)](https://wavethesis-explorer.vercel.app)
 
-## 🛠️ Technologies & Tools
+[Open the explorer](https://wavethesis-explorer.vercel.app) to rotate a reconstructed surface, inspect a cross section through the well and compare the pressure curves over time. Select **Same amplitude** to compare wave counts. The surfaces illustrate the six designs with exaggerated heights. The curves come from the published plots. [Source code and digitization method](webapp/README.md)
 
-### Reservoir Engineering
-- **AUTOUGH2 2.2** - Geothermal reservoir numerical simulator
-- **PyTOUGH** - Python library for TOUGH2 pre/post-processing
-- **TIM (This Isn't Mulgraph)** - GUI for TOUGH2 model manipulation
+## From a lava outcrop to a numerical experiment
 
-### Python Stack
-- **NumPy** - Numerical computations and array operations
-- **Matplotlib** - Data visualization and pressure profile plotting
-- **SciPy** - Scientific computing (exponential integrals, interpolation)
-- **Pandas** - Data manipulation and CSV handling
+| Helguvík, Reykjanes Peninsula | Interpretation of the contact |
+|---|---|
+| ![Basalt outcrop at Helguvík](research/figures/2.1.4.png) | ![Field sketch showing the uneven lava surface and overlying breccia](research/figures/2.1.5.jpeg) |
 
-### Geoscience Tools
-- **Leapfrog Geothermal** - 3D geological conceptual modeling
-- **QGIS** - Spatial analysis and geological mapping
+*Figures 2.1.4–5, p. 38.* I observed an uneven lava surface beneath a layer of broken rock. Winter weather prevented the planned drone survey, so I built idealized surfaces in TIM to vary wave count and amplitude systematically.
 
-## 🚀 Getting Started
+| One wave | Three waves |
+|---|---|
+| ![Case 2 cross section and 3D view](research/figures/B.1.2.png) | ![Case 6 cross section and 3D view](research/figures/B.1.6.png) |
+| [Case 2 pressure history](research/figures/3.4.2.png) · 1 m amplitude | [Case 6 pressure history](research/figures/3.4.6.png) · 1 m amplitude |
 
-### Prerequisites
+The red arrow marks the injection well. I injected 10 °C water at **0.5 kg/s for 10⁷ seconds** into a 0.25 m thick block. The permeable layer had 25% porosity and a permeability of 5 × 10⁻¹³ m². [Full model inputs](research/tables/parameters.csv)
 
-# Python 3.7 or higher
-python --version
+## How I checked the models
 
-# Required Python packages
-pip install numpy matplotlib scipy pandas
-pip install pytough  # For TOUGH2/AUTOUGH2 integration
+| Question | Evidence | Related code |
+|---|---|---|
+| Does the radial model follow the constant-rate Theis solution? | [The curves converge after an early difference](research/figures/3.1.3.png) attributed to wellbore storage. | [Radial grid](research/code/modeling/radial_maker.py) · [Theis comparison](research/code/validation/analytical_mts.py) |
+| Does the rectangular grid preserve radial behavior? | [The 2D and radial pressure histories](research/figures/4.2.1.png) track closely. | [Grid refinement](research/code/modeling/refine.py) · [Optimization](research/code/modeling/optimize.py) |
+| What changes in 3D? | [The curves diverge after about 10 seconds](research/figures/4.3.1.png). Water can enter the surrounding rock through the upper and lower boundaries in 3D. | [Model setup, pp. 39–45](research/source/methods.pdf) |
+| How does fractured rock respond? | [Pressure derivatives](research/figures/4.1.6.png) show the transition from fracture flow to exchange with the rock matrix. | [Multiple interacting continua (MINC)](research/code/modeling/mincmaker.py) · [Transient analysis](research/code/validation/pressure_transient.py) |
 
-## 📊 Thesis Key Model Parameters
+## Where the water goes
 
-### Fixed Reservoir Properties
-| Parameter | Value | Unit |
-|-----------|-------|------|
-| Reservoir Temperature | 10 | °C |
-| Reservoir Pressure | 34.798 | bar |
-| Reservoir Permeability | 5×10⁻¹³ | m² |
-| Porosity | 25 | % |
-| Injection Block Thickness | 0.25 | m |
-| Injection Mass Flow | 0.5 | kg/s |
-| Simulation Time | 10⁷ | seconds (~0.32 years) |
+![Pressure distribution in a cross section of the two-wave model, case 4](research/figures/4.4.13.png)
 
-### Aquifer Geometry Cases
-| Case | # Waves | Amplitude | Description |
-|------|---------|-----------|-------------|
-| 0 | 0 | 0 m | Flat reference model |
-| 1 | 1 | 0.5 m | Single wave, small amplitude |
-| 2 | 1 | 1.0 m | Single wave, large amplitude |
-| 3 | 2 | 0.5 m | Two waves, small amplitude |
-| 4 | 2 | 1.0 m | Two waves, large amplitude |
-| 5 | 3 | 0.5 m | Three waves, small amplitude |
-| 6 | 3 | 1.0 m | Three waves, large amplitude |
+*Figure 4.4.13, p. 68.* In case 4, the pressure pattern follows the shape of the permeable layer. In [case 6](research/figures/4.4.16.png), water initially moves upward near the well. [Moving the injection point](research/figures/4.4.19.png) made little visible difference to the pressure histories in cases 5 and 6.
 
-## 🔍 Workflow Methodology
+The next experiment would hold permeable volume fixed, repeat the comparisons on progressively finer grids and test surfaces measured in the field.
 
-### 1. Model Validation Hierarchy
-```
-Radial Model → 2D Rectangular → 3D Flat → 3D Wavy Geometries
-     ↓              ↓              ↓              ↓
-  Theis       Radial         2D Model      Flat 3D Model
-  Solution    Validation     Validation    Validation
-```
+## Recreate the chart
 
-### 2. Numerical Modeling Process
+The chart uses the [case definitions](research/tables/cases.csv) and [six approximate readings](research/tables/estimates.csv). It runs without AUTOUGH2. From the repository root in Windows PowerShell with Python 3.12 installed, run
 
-```mermaid
-graph TD
-    A[Field Observations] --> B[Conceptual Model]
-    B --> C[Grid Generation]
-    C --> D[Radial Model]
-    D --> E{Validation}
-    E -->|Theis Solution| F[2D Rectangular]
-    E -->|PTA Analysis| F
-    F --> G{Validation}
-    G -->|Radial Match| H[3D Flat Model]
-    H --> I[3D Wavy Models]
-    I --> J[6 Geometry Cases]
-    J --> K[Results Analysis]
-```
+~~~powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe analysis\compare_cases.py
+~~~
 
-### 3. Analytical Validation
-- **Theis Solution**: Constant rate test analytical model
-- **Pressure Transient Analysis**: Bourdet derivative plots
-- **MINC Verification**: Fracture-matrix interaction validation
+This rewrites [pressure-rise.png](analysis/pressure-rise.png). The [comparison script](analysis/compare_cases.py) checks that the six cases cover both amplitudes at each wave count and share the same end time.
 
-## 🎓 Academic Context
+## Explore the research files
 
-### Thesis Information
-- **Title**: Investigation of Modeling Permeable Aquifers at the Contact Zones of Basaltic Lava Flows
-- **Author**: Yonathan Hary Hutagalung
-- **Degree**: M.Sc. in Sustainable Energy Science
-- **Institution**: Reykjavík University, Iceland
-- **Supervisor**: Dr. Juliet Ann Newson
-- **Examiner**: Prof. Michael O'Sullivan (University of Auckland)
-- **Completion**: June 2024
+- **[Research archive](research/README.md)** pairs each case with its geometry, pressure curve and block locations. Open [research/index.html](research/index.html) locally after cloning to browse all 73 figures offline.
+- **[Desktop tools](tools/README.md)** convert TOUGH2 listings, plot pressure histories and inspect the original analysis tools. The [sample flow schedule](data/Flowrate.csv) contains flow rates only.
+- **[Appendix A code](research/code/README.md)** preserves eight transcribed scripts grouped by modeling, processing and validation. The notes identify discrepancies in the printed formulas and parameters.
 
-### Study Area
-**Reykjanes Peninsula, Iceland**
-- Active geothermal region with basaltic geology
-- Overlapping lava flows (13-14 million years old)
-- Complex permeable zone structures at lava flow contacts
+The original AUTOUGH2 input decks, polygon files, simulation listings and numerical pressure histories are missing. Reproducing the reservoir simulations requires those inputs and a review of the appendix code. The chart above reproduces the summary of the published plots.
 
-### Research Objectives
-1. Develop numerical modeling workflow for undulating aquifer geometries
-2. Investigate geometric effects on injection pressure response
-3. Validate models against analytical solutions and field observations
-4. Create Python tools for reproducible geothermal reservoir analysis
-## 💡 Skills Demonstrated
+## Thesis
 
-### Reservoir Engineering
-✅ Geothermal reservoir numerical modeling  
-✅ Pressure transient analysis (PTA)  
-✅ TOUGH2/AUTOUGH2 simulation setup and execution  
-✅ Fractured rock modeling (MINC method)  
-✅ Model validation (analytical vs. numerical)  
-✅ Conceptual model development  
-
-### Programming & Data Science
-✅ Python scientific computing (NumPy, SciPy, Matplotlib)  
-✅ Geospatial data processing  
-✅ Automated model generation workflows  
-✅ Data visualization and interpretation  
-✅ Version control with Git/GitHub  
-✅ Technical documentation  
-
-### Geoscience & Field Work
-✅ Geological outcrop observation and interpretation  
-✅ Basaltic lava flow characterization  
-✅ 3D geological modeling (Leapfrog)  
-✅ Permeability and porosity analysis 
-
-## 📚 Key References
-
-1. **Pruess, K., et al. (2012)**. TOUGH2 User's Guide, Version 2.1. Lawrence Berkeley National Laboratory.
-2. **Yeh, A., et al. (2012)**. AUTOUGH2 User's Guide Version 2. University of Auckland.
-3. **Croucher, A. (2023)**. PyTOUGH: A Python Scripting Library for TOUGH2.
-4. **O'Sullivan, M., et al. (2022)**. Geothermal Reservoir Modeling Best Practices.
-5. **Zarrouk, S., & McLean, K. (2019)**. Geothermal Well Test Analysis.
+Yonathan Hary Hutagalung (2024). *[Investigation of Permeable Aquifers at the Contact Zones of Basaltic Lava Flow](thesis/MSC-YONATHAN-2024_06_May.pdf).* Reykjavík University. Supervised by Juliet Ann Newson.

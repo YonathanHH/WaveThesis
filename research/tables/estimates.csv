@@ -1,0 +1,7 @@
+case,time_s,approx_pressure_rise_bar,figure,page,method
+1,10000000,51,4.4.4,63,visual estimate nearest bar
+2,10000000,49,4.4.5,64,visual estimate nearest bar
+3,10000000,50,4.4.4,63,visual estimate nearest bar
+4,10000000,48,4.4.5,64,visual estimate nearest bar
+5,10000000,43,4.4.4,63,visual estimate nearest bar
+6,10000000,40,4.4.5,64,visual estimate nearest bar

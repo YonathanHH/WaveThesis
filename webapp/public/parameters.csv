@@ -1,0 +1,26 @@
+parameter,value,unit,page,source,notes
+reservoir_temperature,10,degC,42,Table 1,
+reservoir_pressure,34.798,bar,42,Table 1,
+reservoir_permeability,5e-13,m2,42,Table 1,Unit from Table 3
+reservoir_porosity,0.25,fraction,42,Table 1,
+injection_block_thickness,0.25,m,42,Table 1,
+injection_block_volume,1.72,m2,42,Table 1,Approximate. Printed area unit conflicts with volume label
+injection_temperature,10,degC,42,Table 1,Isothermal
+simulation_type,1 1 2 6 W,,42,Table 1,
+injection_rate,0.5,kg/s,42,Table 1,
+duration,1e7,s,42,Table 1,Approx 0.32 years
+boundary_porosity,0.01,percent,42,Table 1,
+boundary_permeability,1e-16,m2,42,Table 1,Unit inferred from Table 3
+matrix_permeability,5e-15,m2,45,Section 2.2.3,Unit inferred from Table 3
+initial_pressure,3.798e6,Pa,49,Table 4,Differs from Table 1 and A.8
+thickness,0.25,m,49,Table 4,
+permeability,5e-13,m2,49,Table 4,
+kinematic_viscosity,1e-6,m2/s,49,Table 4,Units from Table 3
+porosity,0.25,fraction,49,Table 4,
+radius,1.12,m,49,Table 4,
+density,1000,kg/m3,49,Table 4,
+rock_compressibility,1e-10,1/Pa,49,Table 4,Units from Table 3
+fluid_compressibility,4.52e-10,1/Pa,49,Table 4,Units from Table 3
+time_min,1e-2,s,49,Table 4,
+time_max,1e7,s,49,Table 4,
+mass_flow,0.5,kg/s,49,Table 4,

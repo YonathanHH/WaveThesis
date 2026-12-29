@@ -42,7 +42,7 @@ def plot_results():
 
     # Plot the results
     plt.figure(figsize=(10, 5))
-    plt.xlabel('Time[bar]')
+    plt.xlabel('Time [s]')
     plt.ylabel('Pressure[bar]')
     plt.ylim(0,85)
     plt.title('Pressure vs Time')

@@ -3,8 +3,7 @@ from tkinter import filedialog
 import csv
 import matplotlib.pyplot as plt
 from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg
-from t2listing import *
-import numpy as np
+from pressure_csv import read_pressure
 
 def plot_data():
     fig, ax = plt.subplots(figsize=(8, 6))
@@ -15,21 +14,13 @@ def plot_data():
     labels = []  # List to store labels for legend
 
     for idx, file_path in enumerate(file_paths):
-        with open(file_path, 'r') as file:
-            reader = csv.reader(file)
-            next(reader)  # Skip header row
-            time = []
-            pressure = []
-            for row in reader:
-                time.append(float(row[0]))
-                pressure.append(float(row[1]))
-            label = plot_labels[idx].get()  # Get the label from the entry field
-            labels.append(label)
-            color = colors[idx % len(colors)]  # Cycle through colors for each plot
-            ax.semilogx(time, pressure, label=label, color=color)  # Use semilogy for semilog plot
+        time, pressure = read_pressure(file_path)
+        label = plot_labels[idx].get()
+        labels.append(label)
+        ax.semilogx(time, pressure, label=label, color=colors[idx % len(colors)])
 
     ax.legend(labels)
-    ax.set_title('pressure overtime at injection block')  # Set the graph title
+    ax.set_title('Injection-block pressure over time')  # Set the graph title
     canvas = FigureCanvasTkAgg(fig, master=root)
     canvas.draw()
     canvas.get_tk_widget().pack()

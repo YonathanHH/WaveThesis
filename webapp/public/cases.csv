@@ -1,0 +1,7 @@
+case,waves,amplitude_m,blocks,geometry_table_page,block_table_page
+1,1,0.5,180,43,64
+2,1,1,215,43,64
+3,2,0.5,303,43,64
+4,2,1,471,43,64
+5,3,0.5,396,43,64
+6,3,1,649,43,64
